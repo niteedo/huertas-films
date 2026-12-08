@@ -39,12 +39,19 @@
       text-transform: uppercase;
     }
 
+    .logo {
+      display: block;
+      width: clamp(180px, 30vw, 260px);
+      height: auto;
+      margin: 0 auto;
+    }
+
     .tagline {
       color: #d4a24c;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       font-size: 0.9rem;
-      margin-top: 0.5rem;
+      margin-top: 1.5rem;
     }
 
     main {
@@ -436,11 +443,19 @@
       font-size: 0.85rem;
       border-top: 1px solid #222;
     }
+
+    .footer-logo {
+      display: block;
+      width: 40px;
+      height: auto;
+      margin: 0 auto 0.5rem;
+      opacity: 0.5;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Huertas Films</h1>
+    <h1><img class="logo" src="img/logo-blanco.png" alt="Huertas Films" width="577" height="501"></h1>
     <p class="tagline">Filmmaker</p>
   </header>
 
@@ -528,6 +543,7 @@
   </main>
 
   <footer>
+    <img class="footer-logo" src="img/logo-blanco.png" alt="" width="577" height="501">
     &copy; 2026 Huertas Films
   </footer>
 
