@@ -3,6 +3,8 @@
 ## Qué es
 Web personal de filmmaking. Publicada con GitHub Pages
 desde la rama main. Todo lo que llega a main se publica.
+Dominio propio: https://huertasfilms.com (archivo CNAME; DNS en Cloudflare,
+registros A a GitHub Pages y www como CNAME a niteedo.github.io).
 
 ## Estructura
 - index.html: página principal
