@@ -10,6 +10,12 @@ desde la rama main. Todo lo que llega a main se publica.
   (frame-NN.jpg a 1920 px y frame-NN-thumb.jpg a 800 px).
   Los originales están en E:\PROYECTO HUERTAS FILMS\STILLS\<PROYECTO>;
   no subas los PNG originales (pesan 11–17 MB cada uno).
+  Sin capturas propias se usan los fotogramas automáticos de YouTube
+  (i.ytimg.com/vi/<id>/maxres1-3.jpg), recortados para quitar subtítulos.
+- img/: favicon-32.png, apple-touch-icon.png y og-image.jpg (vista previa
+  al compartir), generados desde E:\PROYECTO HUERTAS FILMS\HUERTAS FILMS LOGO BLANCO.png.
+- Los vídeos se reproducen en la ventana flotante (youtube-nocookie) solo
+  en la web publicada; abriendo index.html en local enlazan a YouTube.
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
