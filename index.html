@@ -86,9 +86,45 @@
     }
 
     .about {
-      max-width: 680px;
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) 1fr;
+      gap: 3rem;
+      align-items: center;
       margin: 0 auto 4rem;
-      text-align: center;
+    }
+
+    .about h2 {
+      text-align: left;
+    }
+
+    .about-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid #2a2a2d;
+      border-bottom: 3px solid #d4a24c;
+    }
+
+    @media (max-width: 720px) {
+      .about {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .about h2 {
+        text-align: center;
+      }
+
+      .about-photo {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .about .about-facts {
+        justify-content: center;
+      }
     }
 
     .about p {
@@ -101,7 +137,7 @@
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 1rem 2.5rem;
       margin-top: 2rem;
       padding-top: 2rem;
@@ -410,6 +446,8 @@
 
   <main>
     <section class="about" id="sobre-mi">
+      <img class="about-photo" src="img/sobre-mi.jpg" alt="Huertas Films grabando con cámara y estabilizador en un evento" width="560" height="700">
+      <div class="about-text">
       <h2>Sobre mí</h2>
       <p>Soy filmmaker en Alicante. Llevo unos 8 años grabando y editando, sobre todo por esta zona, aunque también he trabajado en Londres, Madrid y allí donde un proyecto me ha necesitado.</p>
       <p>Lo que más me gusta de este trabajo es implicarme del todo: escuchar al cliente, entender qué quiere contar y conseguir que cada plano transmita exactamente eso.</p>
@@ -418,6 +456,7 @@
         <li><strong>Alicante</strong><span>base de trabajo</span></li>
         <li><strong>Londres · Madrid</strong><span>y donde haga falta</span></li>
       </ul>
+      </div>
     </section>
 
     <h2>Servicios</h2>
