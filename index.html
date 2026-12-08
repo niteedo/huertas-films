@@ -187,6 +187,61 @@
       }
     }
 
+    .lightbox {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: rgba(5, 5, 6, 0.92);
+    }
+
+    .lightbox[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fade-in 0.25s ease;
+    }
+
+    .lightbox::backdrop {
+      background: transparent;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 4px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #2a2a2d;
+      border-radius: 50%;
+      background: rgba(26, 26, 28, 0.8);
+      color: #ededed;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .lightbox-close:hover {
+      color: #d4a24c;
+      border-color: #d4a24c;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .contact {
       margin-top: 4rem;
       text-align: center;
@@ -276,14 +331,14 @@
           <span class="work-tag">Videoclip musical</span>
         </div>
         <div class="stills">
-          <a href="img/trabajos/arkano/frame-01.jpg" target="_blank"><img src="img/trabajos/arkano/frame-01-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 1" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-02.jpg" target="_blank"><img src="img/trabajos/arkano/frame-02-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 2" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-03.jpg" target="_blank"><img src="img/trabajos/arkano/frame-03-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 3" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-04.jpg" target="_blank"><img src="img/trabajos/arkano/frame-04-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 4" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-05.jpg" target="_blank"><img src="img/trabajos/arkano/frame-05-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 5" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-06.jpg" target="_blank"><img src="img/trabajos/arkano/frame-06-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 6" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-07.jpg" target="_blank"><img src="img/trabajos/arkano/frame-07-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 7" loading="lazy"></a>
-          <a href="img/trabajos/arkano/frame-08.jpg" target="_blank"><img src="img/trabajos/arkano/frame-08-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 8" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-01.jpg"><img src="img/trabajos/arkano/frame-01-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 1" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-02.jpg"><img src="img/trabajos/arkano/frame-02-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 2" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-03.jpg"><img src="img/trabajos/arkano/frame-03-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 3" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-04.jpg"><img src="img/trabajos/arkano/frame-04-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 4" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-05.jpg"><img src="img/trabajos/arkano/frame-05-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 5" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-06.jpg"><img src="img/trabajos/arkano/frame-06-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 6" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-07.jpg"><img src="img/trabajos/arkano/frame-07-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 7" loading="lazy"></a>
+          <a href="img/trabajos/arkano/frame-08.jpg"><img src="img/trabajos/arkano/frame-08-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 8" loading="lazy"></a>
         </div>
       </article>
     </section>
@@ -302,5 +357,47 @@
   <footer>
     &copy; 2026 Huertas Films
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Fotograma ampliado">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img src="" alt="">
+  </dialog>
+
+  <script>
+    // Ventana flotante para los fotogramas: se cierra con la X,
+    // haciendo clic fuera de la foto o con Esc. Flechas para navegar.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const stills = [...document.querySelectorAll('.stills a')];
+    let current = 0;
+
+    function showStill(i) {
+      current = (i + stills.length) % stills.length;
+      lightboxImg.src = stills[current].href;
+      lightboxImg.alt = stills[current].querySelector('img').alt;
+    }
+
+    stills.forEach((link, i) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showStill(i);
+        lightbox.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') showStill(current + 1);
+      if (e.key === 'ArrowLeft') showStill(current - 1);
+    });
+
+    lightbox.addEventListener('close', () => {
+      document.body.style.overflow = '';
+    });
+  </script>
 </body>
 </html>
