@@ -18,6 +18,23 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    :root {
+      /* Letra condensada para títulos (fuentes del sistema, sin descargas) */
+      --display: "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+      /* Letra monoespaciada para rótulos técnicos */
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+      --gold: #d4a24c;
+      --rec: #e0352b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: #0f0f10;
@@ -100,8 +117,75 @@
       }
     }
 
+    /* Visor de cámara sobre el reel: esquinas, REC y timecode */
+    .viewfinder {
+      position: absolute;
+      inset: 1.5rem;
+      pointer-events: none;
+      --c: rgba(255, 255, 255, 0.55);
+      background:
+        linear-gradient(var(--c), var(--c)) top left / 32px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) top left / 1px 32px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 32px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) top right / 1px 32px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 32px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom left / 1px 32px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 32px 1px no-repeat,
+        linear-gradient(var(--c), var(--c)) bottom right / 1px 32px no-repeat;
+    }
+
+    .hud {
+      position: absolute;
+      top: 2.4rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+
+    .hud-rec {
+      left: 2.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hud-rec i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rec);
+      box-shadow: 0 0 8px var(--rec);
+      animation: blink 1.2s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hud-tc {
+      right: 2.6rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-tc small {
+      opacity: 0.6;
+      margin-right: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .viewfinder { inset: 0.9rem; }
+      .hud { top: 1.6rem; font-size: 0.7rem; }
+      .hud-rec { left: 1.7rem; }
+      .hud-tc { right: 1.7rem; }
+      .hud-tc small { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .scroll-down { animation: none; }
+      .hud-rec i { animation: none; }
     }
 
     .hero + main {
@@ -137,11 +221,52 @@
       width: 100%;
     }
 
+    main > section + section {
+      margin-top: 7rem;
+    }
+
     h2 {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
       text-align: center;
-      font-weight: 500;
-      margin-bottom: 2rem;
-      color: #bdbdbd;
+      margin-bottom: 2.5rem;
+      color: #ededed;
+    }
+
+    /* Número de escena encima de cada título, como en una claqueta */
+    h2[data-scene]::before {
+      content: attr(data-scene);
+      display: block;
+      font-family: var(--mono);
+      font-stretch: normal;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .card h3,
+    .work-info h3 {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+
+    .tagline,
+    .work-tag,
+    .about-facts span,
+    .contact-list span {
+      font-family: var(--mono);
     }
 
     .services {
@@ -159,7 +284,6 @@
     }
 
     .card h3 {
-      font-size: 1.2rem;
       margin-bottom: 0.5rem;
     }
 
@@ -172,7 +296,6 @@
       grid-template-columns: minmax(220px, 320px) 1fr;
       gap: 3rem;
       align-items: center;
-      margin: 0 auto 4rem;
     }
 
     .about h2 {
@@ -238,10 +361,6 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #6f6f6f;
-    }
-
-    .works {
-      margin-top: 4rem;
     }
 
     .work {
@@ -468,7 +587,6 @@
     }
 
     .contact {
-      margin-top: 4rem;
       text-align: center;
     }
 
@@ -579,46 +697,19 @@
   <header class="hero">
     <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-shade"></div>
+    <div class="viewfinder" aria-hidden="true"></div>
+    <div class="hud hud-rec" aria-hidden="true"><i></i>REC</div>
+    <div class="hud hud-tc" aria-hidden="true"><small>24 FPS</small><span id="timecode">00:00:00:00</span></div>
     <div class="hero-content">
       <h1><img class="logo" src="img/logo-blanco.png" alt="Huertas Films" width="577" height="501"></h1>
       <p class="tagline">Filmmaker</p>
     </div>
-    <a class="scroll-down" href="#sobre-mi" aria-label="Bajar a Sobre mí"></a>
+    <a class="scroll-down" href="#trabajos" aria-label="Bajar a Trabajos"></a>
   </header>
 
   <main>
-    <section class="about" id="sobre-mi">
-      <img class="about-photo" src="img/sobre-mi.jpg" alt="Huertas Films grabando con cámara y estabilizador en un evento" width="560" height="700">
-      <div class="about-text">
-      <h2>Sobre mí</h2>
-      <p>Soy filmmaker en Alicante. Llevo unos 8 años grabando y editando, sobre todo por esta zona, aunque también he trabajado en Londres, Madrid y allí donde un proyecto me ha necesitado.</p>
-      <p>Lo que más me gusta de este trabajo es implicarme del todo: escuchar al cliente, entender qué quiere contar y conseguir que cada plano transmita exactamente eso.</p>
-      <ul class="about-facts">
-        <li><strong>+8 años</strong><span>grabando y editando</span></li>
-        <li><strong>Alicante</strong><span>base de trabajo</span></li>
-        <li><strong>Londres · Madrid</strong><span>y donde haga falta</span></li>
-      </ul>
-      </div>
-    </section>
-
-    <h2>Servicios</h2>
-    <section class="services">
-      <article class="card">
-        <h3>Producción de video</h3>
-        <p>Grabación de comerciales, eventos y contenido para marcas.</p>
-      </article>
-      <article class="card">
-        <h3>Edición y postproducción</h3>
-        <p>Montaje, corrección de color y diseño de sonido.</p>
-      </article>
-      <article class="card">
-        <h3>Videos musicales</h3>
-        <p>Desde la idea hasta la entrega final.</p>
-      </article>
-    </section>
-
     <section class="works" id="trabajos">
-      <h2>Trabajos</h2>
+      <h2 data-scene="ESC. 01">Trabajos</h2>
 
       <article class="work">
         <a class="work-video" href="https://youtu.be/V80ZjfjL9yo" data-video="V80ZjfjL9yo" target="_blank" rel="noopener" aria-label="Ver ARKANO - Levantar Hierro en YouTube">
@@ -658,8 +749,40 @@
       </article>
     </section>
 
+    <section id="servicios">
+      <h2 data-scene="ESC. 02">Servicios</h2>
+      <div class="services">
+      <article class="card">
+        <h3>Producción de video</h3>
+        <p>Grabación de comerciales, eventos y contenido para marcas.</p>
+      </article>
+      <article class="card">
+        <h3>Edición y postproducción</h3>
+        <p>Montaje, corrección de color y diseño de sonido.</p>
+      </article>
+      <article class="card">
+        <h3>Videos musicales</h3>
+        <p>Desde la idea hasta la entrega final.</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="about" id="sobre-mi">
+      <img class="about-photo" src="img/sobre-mi.jpg" alt="Huertas Films grabando con cámara y estabilizador en un evento" width="560" height="700">
+      <div class="about-text">
+      <h2 data-scene="ESC. 03">Sobre mí</h2>
+      <p>Soy filmmaker en Alicante. Llevo unos 8 años grabando y editando, sobre todo por esta zona, aunque también he trabajado en Londres, Madrid y allí donde un proyecto me ha necesitado.</p>
+      <p>Lo que más me gusta de este trabajo es implicarme del todo: escuchar al cliente, entender qué quiere contar y conseguir que cada plano transmita exactamente eso.</p>
+      <ul class="about-facts">
+        <li><strong>+8 años</strong><span>grabando y editando</span></li>
+        <li><strong>Alicante</strong><span>base de trabajo</span></li>
+        <li><strong>Londres · Madrid</strong><span>y donde haga falta</span></li>
+      </ul>
+      </div>
+    </section>
+
     <section class="contact" id="contacto">
-      <h2>Contacto</h2>
+      <h2 data-scene="ESC. 04">Contacto</h2>
       <p class="contact-intro">¿Tienes un proyecto en mente? Escríbeme y lo hablamos.</p>
       <ul class="contact-list">
         <li><span>Email</span><a href="mailto:huertasfilms@gmail.com">huertasfilms@gmail.com</a></li>
@@ -711,6 +834,18 @@
     loadReel();
     portrait.addEventListener('change', loadReel);
     reducedMotion.addEventListener('change', loadReel);
+
+    // Timecode del visor (HH:MM:SS:FF a 24 fps) sincronizado con el reel
+    const timecode = document.getElementById('timecode');
+    const pad = (n) => String(n).padStart(2, '0');
+    function tick() {
+      const t = heroVideo.currentTime || 0;
+      const frames = Math.floor((t % 1) * 24);
+      const s = Math.floor(t);
+      timecode.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(frames)}`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
 
     // Ventana flotante para fotogramas y vídeos: se cierra con la X,
     // haciendo clic fuera del contenido o con Esc. Flechas para navegar.
