@@ -18,6 +18,13 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   al compartir), generados desde E:\PROYECTO HUERTAS FILMS\HUERTAS FILMS LOGO BLANCO.png.
 - Los vídeos se reproducen en la ventana flotante (youtube-nocookie) solo
   en la web publicada; abriendo index.html en local enlazan a YouTube.
+- video/: reel de portada (reel-vertical.mp4 720x1280 para móvil y
+  reel-horizontal.mp4 1920x1080 con fondo desenfocado para ordenador, + .jpg
+  de póster). Sacados con FFmpeg de E:\PROYECTO HUERTAS FILMS\ARKANO - LEVANTAR
+  HIERRO - PROMO REEL.mov (vertical, 13,6 s), cortando antes del cartel final
+  (10,29 s), sin audio. Mantener cada MP4 por debajo de ~3 MB.
+- Para probar en local con vídeo, usar un servidor (python -m http.server),
+  no abrir el archivo directamente.
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
