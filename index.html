@@ -81,6 +81,12 @@
       scroll-behavior: smooth;
     }
 
+    /* Contorno visible al navegar con teclado */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
@@ -524,6 +530,10 @@
       color: #ededed;
     }
 
+    @media (max-width: 640px) {
+      .work-credits { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .work-credits a {
       color: var(--gold);
       text-decoration: none;
@@ -783,7 +793,12 @@
       border: 1px solid #2a2a2d;
       border-radius: 8px;
       padding: 1rem 1.5rem;
-      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+
+    @media (max-width: 640px) {
+      .contact-list li { max-width: none; }
     }
 
     .contact-list span {
