@@ -32,8 +32,11 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
 - index.html lleva datos estructurados (JSON-LD en el <head>): el negocio y un
   VideoObject por cada trabajo. Al añadir un trabajo, añadir también su VideoObject.
 - Cada trabajo (<article class="work" data-category="...">) tiene ficha con
-  estreno, visualizaciones (redondeadas, sacadas de YouTube) y rol solo si es
-  seguro (p. ej. "Shot by" en el título). El filtro por categorías aparece solo
+  estreno, visualizaciones y rol solo si es seguro (p. ej. "Shot by" en el
+  título). La cifra va en <dd data-views="ID_DE_YOUTUBE">: la actualiza a diario
+  scripts/sync_visualizaciones.py (.github/workflows/visualizaciones.yml), junto
+  con el total de la franja "Han confiado en mí" (data-views-total). Al añadir un
+  trabajo, poner su data-views y añadir el artista a esa franja. El filtro por categorías aparece solo
   cuando hay 2 o más categorías distintas.
 - La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
 - Tarifas (#tarifas): packs de videoclip Básico 250 / Pro 350 / Premium 450 €
@@ -51,7 +54,7 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   scripts/sync_disponibilidad.py desde el calendario público de Google
   "Disponibilidad Huertas Films" (solo libre/ocupado), y lo ejecuta cada hora
   .github/workflows/disponibilidad.yml, que hace commit en main si cambia.
-  Haz git pull antes de trabajar para no chocar con esos commits.
+  Haz git pull antes de trabajar: las dos tareas automáticas hacen commits en main.
 - video/verticales/: vídeos verticales bajo los trabajos (576x1024, con audio,
   < 3 MB cada uno, + .jpg de póster). Originales en
   E:\PROYECTO HUERTAS FILMS\VIDEOS\VERTICAL. Se reproducen en silencio al
