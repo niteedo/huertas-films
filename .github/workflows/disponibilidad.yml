@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: disponibilidad
+  group: commits-automaticos
   cancel-in-progress: false
 
 jobs:
@@ -38,4 +38,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/disponibilidad.json
           git commit -m "Actualiza la disponibilidad del calendario"
+          git pull --rebase
           git push
