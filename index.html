@@ -871,6 +871,68 @@
       transform: none;
     }
 
+
+    /* Vista previa: los fotogramas pasan sobre la miniatura */
+    .work-video .preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .work-video.previewing .preview {
+      opacity: 1;
+    }
+
+    .work-video.previewing .play {
+      opacity: 0;
+    }
+
+    /* Cursor "PLAY" / "VER" en ordenador */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 90;
+      width: 86px;
+      height: 86px;
+      margin: -43px 0 0 -43px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(15, 15, 16, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      scale: 0.6;
+      transition: opacity 0.2s, scale 0.2s;
+    }
+
+    .cursor span {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      padding-left: 0.25em;
+      color: var(--gold);
+    }
+
+    .cursor.on {
+      opacity: 1;
+      scale: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .has-cursor [data-cursor] { cursor: none; }
+      .has-cursor .work-video:hover .play { opacity: 0; }
+    }
+
     /* Botón fijo de WhatsApp */
     .whatsapp-fab {
       position: fixed;
@@ -1043,6 +1105,8 @@
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.8-10.9 10.8zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
   </a>
 
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
   <dialog class="lightbox" id="lightbox" aria-label="Visor de trabajos">
     <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
     <button class="lightbox-nav prev" type="button" aria-label="Fotograma anterior">&#8249;</button>
@@ -1123,6 +1187,61 @@
         if (siblings.length > 1) el.style.transitionDelay = `${siblings.indexOf(el) * 0.12}s`;
         revealObserver.observe(el);
       });
+    }
+
+
+    // Vista previa con fotogramas: al pasar el ratón (ordenador) o al
+    // llegar con el scroll (móvil), los fotogramas pasan sobre la miniatura.
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.querySelectorAll('.work').forEach((work) => {
+      const card = work.querySelector('.work-video');
+      const frames = [...work.querySelectorAll('.stills img')].map((img) => img.getAttribute('src'));
+      if (!card || frames.length < 2 || reducedMotion.matches) return;
+      const preview = document.createElement('img');
+      preview.className = 'preview';
+      preview.alt = '';
+      card.querySelector('.play').before(preview);
+      let timer = null;
+      let i = 0;
+      const start = () => {
+        if (timer) return;
+        frames.forEach((src) => { new Image().src = src; }); // precarga
+        preview.src = frames[i];
+        card.classList.add('previewing');
+        timer = setInterval(() => {
+          i = (i + 1) % frames.length;
+          preview.src = frames[i];
+        }, 650);
+      };
+      const stop = () => {
+        clearInterval(timer);
+        timer = null;
+        card.classList.remove('previewing');
+      };
+      if (canHover) {
+        card.addEventListener('mouseenter', start);
+        card.addEventListener('mouseleave', stop);
+      } else {
+        new IntersectionObserver(([entry]) => {
+          entry.isIntersecting ? start() : stop();
+        }, { threshold: 0.7 }).observe(card);
+      }
+    });
+
+    // Cursor personalizado: "PLAY" sobre los vídeos y "VER" sobre los fotogramas
+    if (canHover) {
+      const cursor = document.querySelector('.cursor');
+      const label = cursor.querySelector('span');
+      document.documentElement.classList.add('has-cursor');
+      document.querySelectorAll('.work-video').forEach((el) => { el.dataset.cursor = 'PLAY'; });
+      document.querySelectorAll('.stills a').forEach((el) => { el.dataset.cursor = 'VER'; });
+      addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        const target = e.target.closest('[data-cursor]');
+        cursor.classList.toggle('on', !!target);
+        if (target) label.textContent = target.dataset.cursor;
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
     }
 
     // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
