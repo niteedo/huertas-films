@@ -1372,7 +1372,8 @@
     }
 
 
-    /* Reproductor de vídeos verticales: fondo negro, vídeo completo */
+    /* Reproductor de vídeos verticales: el vídeo, al mismo tamaño que en el
+       carrusel, en el centro; la página de detrás queda difuminada */
     .vplayer {
       width: 100%;
       height: 100%;
@@ -1381,7 +1382,9 @@
       margin: 0;
       padding: 0;
       border: 0;
-      background: #000;
+      background: rgba(8, 8, 9, 0.45);
+      backdrop-filter: blur(16px) saturate(0.8);
+      -webkit-backdrop-filter: blur(16px) saturate(0.8);
     }
 
     .vplayer[open] {
@@ -1392,18 +1395,24 @@
     }
 
     .vplayer::backdrop {
-      background: #000;
+      background: transparent;
     }
 
     .vplayer video {
       display: block;
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: 100%;
+      width: var(--vw, 72vw);
+      max-height: 86vh;
       aspect-ratio: 9 / 16;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 8px;
       background: #000;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+      animation: vplayer-in 0.3s ease;
+    }
+
+    @keyframes vplayer-in {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: none; opacity: 1; }
     }
 
     .vplayer-close {
@@ -2179,6 +2188,8 @@
           vplayerVideo.src = video.currentSrc || video.src;
           vplayerVideo.poster = video.poster;
           vplayerVideo.muted = false;
+          // mismo ancho que la tarjeta del carrusel
+          vplayer.style.setProperty('--vw', `${Math.round(video.getBoundingClientRect().width)}px`);
           vplayer.showModal();
           vplayerVideo.play().catch(() => {});
           return;
