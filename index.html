@@ -786,6 +786,91 @@
       body::after { animation: none; }
     }
 
+
+    /* Menú fijo: aparece al dejar atrás la portada */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+      background: rgba(15, 15, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+      transform: translateY(-100%);
+      transition: transform 0.35s ease;
+    }
+
+    .topbar.show {
+      transform: none;
+    }
+
+    .topbar-logo img {
+      display: block;
+      width: 46px;
+      height: auto;
+    }
+
+    .topbar-links {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+      margin-left: auto;
+    }
+
+    .topbar-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #a8a8a8;
+      transition: color 0.2s;
+    }
+
+    .topbar-links a:hover,
+    .topbar-links a[aria-current="true"] {
+      color: var(--gold);
+    }
+
+    .topbar-cta {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0f0f10;
+      background: var(--gold);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 720px) {
+      .topbar-links { display: none; }
+      .topbar-cta { margin-left: auto; }
+    }
+
+    main section {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Aparición suave al hacer scroll (solo con JS y sin "reducir movimiento") */
+    .reveal-on .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-on .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
     /* Botón fijo de WhatsApp */
     .whatsapp-fab {
       position: fixed;
@@ -819,6 +904,17 @@
   </style>
 </head>
 <body>
+  <nav class="topbar" aria-label="Menú principal">
+    <a class="topbar-logo" href="#" aria-label="Huertas Films, volver arriba"><img src="img/logo-blanco.png" alt="" width="577" height="501"></a>
+    <ul class="topbar-links">
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="topbar-cta" href="https://wa.me/34611146916?text=Hola%2C%20quiero%20reservar%20un%20rodaje%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar</a>
+  </nav>
+
   <header class="hero">
     <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-shade"></div>
@@ -993,6 +1089,41 @@
     }
     requestAnimationFrame(tick);
 
+
+
+    // Menú fijo: se muestra cuando la portada sale de la pantalla
+    const topbar = document.querySelector('.topbar');
+    new IntersectionObserver(([entry]) => {
+      topbar.classList.toggle('show', !entry.isIntersecting);
+    }, { threshold: 0.05 }).observe(document.querySelector('.hero'));
+
+    // Resalta en el menú la sección que se está viendo
+    const navLinks = [...document.querySelectorAll('.topbar-links a')];
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.setAttribute('aria-current', a.hash === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach((sec) => sectionObserver.observe(sec));
+
+    // Aparición suave de los bloques al entrar en pantalla
+    if (!reducedMotion.matches) {
+      document.documentElement.classList.add('reveal-on');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('main h2, .work, .card, .about-photo, .about-text, .contact-list li').forEach((el) => {
+        el.classList.add('reveal');
+        const siblings = [...el.parentElement.children].filter((c) => c.matches('.card, .contact-list li'));
+        if (siblings.length > 1) el.style.transitionDelay = `${siblings.indexOf(el) * 0.12}s`;
+        revealObserver.observe(el);
+      });
+    }
 
     // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
     const works = [...document.querySelectorAll('.work[data-category]')];
