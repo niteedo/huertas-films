@@ -1,0 +1,41 @@
+# Copia cada hora los días ocupados del calendario de Google
+# "Disponibilidad Huertas Films" a data/disponibilidad.json (solo fechas).
+name: Disponibilidad
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: disponibilidad
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install icalendar==6.* recurring-ical-events==3.*
+
+      - run: python scripts/sync_disponibilidad.py
+
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet -- data/disponibilidad.json; then
+            echo "Sin cambios en la disponibilidad"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/disponibilidad.json
+          git commit -m "Actualiza la disponibilidad del calendario"
+          git push
