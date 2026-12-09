@@ -439,6 +439,131 @@
       color: #d4a24c;
     }
 
+
+    .work-artist {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      margin-top: 0.2rem;
+    }
+
+    .work-credits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin: 0 1.5rem 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #2a2a2d;
+    }
+
+    .work-credits dt {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6f6f6f;
+    }
+
+    .work-credits dd {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ededed;
+    }
+
+    .work-credits a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .work-credits a:hover {
+      text-decoration: underline;
+    }
+
+    /* Filtro por categorías (aparece solo cuando hay 2 o más) */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: -1rem 0 2rem;
+    }
+
+    .filters button {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid #2a2a2d;
+      background: transparent;
+      color: #a8a8a8;
+      cursor: pointer;
+    }
+
+    .filters button[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card p {
+      flex: 1;
+    }
+
+    .card-cta,
+    .hero-cta {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold);
+    }
+
+    .card-cta {
+      align-self: flex-start;
+      margin-top: 1.25rem;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .card-cta:hover {
+      border-color: var(--gold);
+    }
+
+    .card-cta span {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .card-cta:hover span {
+      transform: translateX(4px);
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 1.75rem;
+      padding: 0.85rem 1.6rem;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold);
+      color: #0f0f10;
+    }
+
     .stills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -703,6 +828,7 @@
     <div class="hero-content">
       <h1><img class="logo" src="img/logo-blanco.png" alt="Huertas Films" width="577" height="501"></h1>
       <p class="tagline">Filmmaker</p>
+      <a class="hero-cta" href="https://wa.me/34611146916?text=Hola%2C%20quiero%20reservar%20un%20rodaje%20con%20Huertas%20Films." target="_blank" rel="noopener">Reserva tu rodaje</a>
     </div>
     <a class="scroll-down" href="#trabajos" aria-label="Bajar a Trabajos"></a>
   </header>
@@ -711,15 +837,23 @@
     <section class="works" id="trabajos">
       <h2 data-scene="ESC. 01">Trabajos</h2>
 
-      <article class="work">
+      <article class="work" data-category="Videoclips">
         <a class="work-video" href="https://youtu.be/V80ZjfjL9yo" data-video="V80ZjfjL9yo" target="_blank" rel="noopener" aria-label="Ver ARKANO - Levantar Hierro en YouTube">
           <img src="https://i.ytimg.com/vi/V80ZjfjL9yo/maxresdefault.jpg" alt="Miniatura del videoclip ARKANO - Levantar Hierro" loading="lazy">
           <span class="play" aria-hidden="true"></span>
         </a>
         <div class="work-info">
-          <h3>ARKANO — Levantar Hierro</h3>
+          <div>
+            <h3>Levantar Hierro</h3>
+            <p class="work-artist">Arkano</p>
+          </div>
           <span class="work-tag">Videoclip musical</span>
         </div>
+        <dl class="work-credits">
+          <div><dt>Estreno</dt><dd>04·09·2026</dd></div>
+          <div><dt>Visualizaciones</dt><dd>+63.000</dd></div>
+          <div><dt>Dónde verlo</dt><dd><a href="https://youtu.be/V80ZjfjL9yo" target="_blank" rel="noopener">YouTube ↗</a></dd></div>
+        </dl>
         <div class="stills">
           <a href="img/trabajos/arkano/frame-01.jpg"><img src="img/trabajos/arkano/frame-01-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 1" loading="lazy"></a>
           <a href="img/trabajos/arkano/frame-02.jpg"><img src="img/trabajos/arkano/frame-02-thumb.jpg" alt="Fotograma de ARKANO - Levantar Hierro 2" loading="lazy"></a>
@@ -732,19 +866,28 @@
         </div>
       </article>
 
-      <article class="work">
-        <a class="work-video" href="https://youtu.be/9mnvxp5lKKM" data-video="9mnvxp5lKKM" target="_blank" rel="noopener" aria-label="Ver SHEISMO - Traphouse en YouTube">
-          <img src="https://i.ytimg.com/vi/9mnvxp5lKKM/maxresdefault.jpg" alt="Miniatura del videoclip SHEISMO - Traphouse" loading="lazy">
+      <article class="work" data-category="Videoclips">
+        <a class="work-video" href="https://youtu.be/9mnvxp5lKKM" data-video="9mnvxp5lKKM" target="_blank" rel="noopener" aria-label="Ver SHEISMO - Trap House en YouTube">
+          <img src="https://i.ytimg.com/vi/9mnvxp5lKKM/maxresdefault.jpg" alt="Miniatura del videoclip SHEISMO - Trap House" loading="lazy">
           <span class="play" aria-hidden="true"></span>
         </a>
         <div class="work-info">
-          <h3>SHEISMO — Traphouse</h3>
+          <div>
+            <h3>Trap House</h3>
+            <p class="work-artist">SHEISMO</p>
+          </div>
           <span class="work-tag">Videoclip musical</span>
         </div>
+        <dl class="work-credits">
+          <div><dt>Estreno</dt><dd>09·04·2026</dd></div>
+          <div><dt>Visualizaciones</dt><dd>+6.000</dd></div>
+          <div><dt>Rol</dt><dd>Grabación</dd></div>
+          <div><dt>Dónde verlo</dt><dd><a href="https://youtu.be/9mnvxp5lKKM" target="_blank" rel="noopener">YouTube ↗</a></dd></div>
+        </dl>
         <div class="stills cols-3">
-          <a href="img/trabajos/sheismo/frame-01.jpg"><img src="img/trabajos/sheismo/frame-01-thumb.jpg" alt="Fotograma de SHEISMO - Traphouse 1" loading="lazy"></a>
-          <a href="img/trabajos/sheismo/frame-02.jpg"><img src="img/trabajos/sheismo/frame-02-thumb.jpg" alt="Fotograma de SHEISMO - Traphouse 2" loading="lazy"></a>
-          <a href="img/trabajos/sheismo/frame-03.jpg"><img src="img/trabajos/sheismo/frame-03-thumb.jpg" alt="Fotograma de SHEISMO - Traphouse 3" loading="lazy"></a>
+          <a href="img/trabajos/sheismo/frame-01.jpg"><img src="img/trabajos/sheismo/frame-01-thumb.jpg" alt="Fotograma de SHEISMO - Trap House 1" loading="lazy"></a>
+          <a href="img/trabajos/sheismo/frame-02.jpg"><img src="img/trabajos/sheismo/frame-02-thumb.jpg" alt="Fotograma de SHEISMO - Trap House 2" loading="lazy"></a>
+          <a href="img/trabajos/sheismo/frame-03.jpg"><img src="img/trabajos/sheismo/frame-03-thumb.jpg" alt="Fotograma de SHEISMO - Trap House 3" loading="lazy"></a>
         </div>
       </article>
     </section>
@@ -753,16 +896,19 @@
       <h2 data-scene="ESC. 02">Servicios</h2>
       <div class="services">
       <article class="card">
-        <h3>Producción de video</h3>
+        <h3>Producción de vídeo</h3>
         <p>Grabación de comerciales, eventos y contenido para marcas.</p>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20una%20producci%C3%B3n%20de%20v%C3%ADdeo%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       <article class="card">
         <h3>Edición y postproducción</h3>
         <p>Montaje, corrección de color y diseño de sonido.</p>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20edici%C3%B3n%20y%20postproducci%C3%B3n%20de%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       <article class="card">
-        <h3>Videos musicales</h3>
+        <h3>Videoclips</h3>
         <p>Desde la idea hasta la entrega final.</p>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20grabar%20un%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       </div>
     </section>
@@ -846,6 +992,29 @@
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+
+
+    // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
+    const works = [...document.querySelectorAll('.work[data-category]')];
+    const categories = [...new Set(works.map((w) => w.dataset.category))];
+    if (categories.length > 1) {
+      const bar = document.createElement('div');
+      bar.className = 'filters';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Filtrar trabajos');
+      ['Todos', ...categories].forEach((cat, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = cat;
+        b.setAttribute('aria-pressed', i === 0);
+        b.addEventListener('click', () => {
+          bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+          works.forEach((w) => { w.hidden = cat !== 'Todos' && w.dataset.category !== cat; });
+        });
+        bar.append(b);
+      });
+      document.querySelector('#trabajos h2').after(bar);
+    }
 
     // Ventana flotante para fotogramas y vídeos: se cierra con la X,
     // haciendo clic fuera del contenido o con Esc. Flechas para navegar.
