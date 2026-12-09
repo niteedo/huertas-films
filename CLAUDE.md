@@ -22,7 +22,7 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   MP4 por debajo de ~3 MB.
   - reel-vertical.mp4 720x1280 (móvil): de E:\PROYECTO HUERTAS FILMS\ARKANO -
     LEVANTAR HIERRO - PROMO REEL.mov, cortando antes del cartel final.
-  - reel-horizontal.mp4 1920x1080 (ordenador): los mismos planos sacados del máster
+  - reel-horizontal.mp4 1920x1080 (ordenador, logo centrado encima): los mismos planos sacados del máster
     E:\PROYECTO HUERTAS FILMS\Videos\ARKANO - LEVANTAR HIERRO VERSION FINAL 3
     SEPTIEMBRE.mov (4K, 24 fps): fotogramas 1548–1582 + 1002–1213.
 - Para probar en local con vídeo, usar un servidor (python -m http.server),
@@ -43,10 +43,19 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   Ese PDF es interno: no subirlo ni
   publicar el presupuesto de jardinería, kilometraje, urgencias ni las otras
   tarifas antiguas (corporativo, One Shot, interiorismo) sin que yo lo pida.
-- Reservas: los botones Reservar (portada, menú, servicios y tarifas) abren la
-  ventana #booking con el calendario de Google "Disponibilidad Huertas Films"
-  (público, solo libre/ocupado; su ID va en data-calendar) y el botón de WhatsApp
-  con el mensaje del servicio. El botón flotante y Contacto van directos a WhatsApp.
+- Reservas: los botones Reservar (menú, servicios y tarifas) abren la ventana
+  #booking con un calendario propio: días pasados y ocupados bloqueados, el día
+  elegido se añade al mensaje de WhatsApp. El botón flotante y Contacto van
+  directos a WhatsApp.
+- data/disponibilidad.json: días ocupados (solo fechas). Lo genera
+  scripts/sync_disponibilidad.py desde el calendario público de Google
+  "Disponibilidad Huertas Films" (solo libre/ocupado), y lo ejecuta cada hora
+  .github/workflows/disponibilidad.yml, que hace commit en main si cambia.
+  Haz git pull antes de trabajar para no chocar con esos commits.
+- video/verticales/: vídeos verticales bajo los trabajos (576x1024, con audio,
+  < 3 MB cada uno, + .jpg de póster). Originales en
+  E:\PROYECTO HUERTAS FILMS\VIDEOS\VERTICAL. Se reproducen en silencio al
+  verse; cada uno tiene botón de sonido.
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
