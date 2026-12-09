@@ -18,11 +18,13 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   al compartir), generados desde E:\PROYECTO HUERTAS FILMS\HUERTAS FILMS LOGO BLANCO.png.
 - Los vídeos se reproducen en la ventana flotante (youtube-nocookie) solo
   en la web publicada; abriendo index.html en local enlazan a YouTube.
-- video/: reel de portada (reel-vertical.mp4 720x1280 para móvil y
-  reel-horizontal.mp4 1920x1080 con fondo desenfocado para ordenador, + .jpg
-  de póster). Sacados con FFmpeg de E:\PROYECTO HUERTAS FILMS\ARKANO - LEVANTAR
-  HIERRO - PROMO REEL.mov (vertical, 13,6 s), cortando antes del cartel final
-  (10,29 s), sin audio. Mantener cada MP4 por debajo de ~3 MB.
+- video/: reel de portada (+ .jpg de póster), 10,29 s, sin audio. Mantener cada
+  MP4 por debajo de ~3 MB.
+  - reel-vertical.mp4 720x1280 (móvil): de E:\PROYECTO HUERTAS FILMS\ARKANO -
+    LEVANTAR HIERRO - PROMO REEL.mov, cortando antes del cartel final.
+  - reel-horizontal.mp4 1920x1080 (ordenador): los mismos planos sacados del máster
+    E:\PROYECTO HUERTAS FILMS\Videos\ARKANO - LEVANTAR HIERRO VERSION FINAL 3
+    SEPTIEMBRE.mov (4K, 24 fps): fotogramas 1548–1582 + 1002–1213.
 - Para probar en local con vídeo, usar un servidor (python -m http.server),
   no abrir el archivo directamente.
 - 404.html: página de error con estética de rodaje (rutas absolutas /img/...).
@@ -34,14 +36,17 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   seguro (p. ej. "Shot by" en el título). El filtro por categorías aparece solo
   cuando hay 2 o más categorías distintas.
 - La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
-- Tarifas (#tarifas): packs de videoclip Básico 200 / Pro 280 / Premium 350 € y
-  fotografía de eventos 120 €/h + IVA, sacados de
+- Tarifas (#tarifas): packs de videoclip Básico 250 / Pro 350 / Premium 450 €
+  (precios decididos por mí; lo que incluye cada pack sale de la tabla antigua) y
+  fotografía de eventos 120 €/h + IVA. Referencia:
   E:\PROYECTO HUERTAS FILMS\Tarifario_Maestro_Huertas_Films_2026.pdf.
   Ese PDF es interno: no subirlo ni
   publicar el presupuesto de jardinería, kilometraje, urgencias ni las otras
   tarifas antiguas (corporativo, One Shot, interiorismo) sin que yo lo pida.
-- Disponibilidad: bloque oculto en #tarifas que se muestra al poner en
-  data-calendar el ID de un calendario público de Google (solo libre/ocupado).
+- Reservas: los botones Reservar (portada, menú, servicios y tarifas) abren la
+  ventana #booking con el calendario de Google "Disponibilidad Huertas Films"
+  (público, solo libre/ocupado; su ID va en data-calendar) y el botón de WhatsApp
+  con el mensaje del servicio. El botón flotante y Contacto van directos a WhatsApp.
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
