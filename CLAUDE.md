@@ -34,6 +34,11 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   seguro (p. ej. "Shot by" en el título). El filtro por categorías aparece solo
   cuando hay 2 o más categorías distintas.
 - La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
+- Tarifas (#tarifas): packs de videoclip Básico 200 / Pro 280 / Premium 350 € y
+  fotografía de eventos 120 €/h + IVA, sacados de E:\PROYECTO HUERTAS FILMS  Tarifario_Maestro_Huertas_Films_2026.pdf. Ese PDF es interno: no subirlo ni
+  publicar el presupuesto de jardinería, kilometraje, urgencias ni tarifas antiguas.
+- Disponibilidad: bloque oculto en #tarifas que se muestra al poner en
+  data-calendar el ID de un calendario público de Google (solo libre/ocupado).
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
