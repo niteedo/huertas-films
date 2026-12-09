@@ -38,7 +38,8 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   fotografía de eventos 120 €/h + IVA, sacados de
   E:\PROYECTO HUERTAS FILMS\Tarifario_Maestro_Huertas_Films_2026.pdf.
   Ese PDF es interno: no subirlo ni
-  publicar el presupuesto de jardinería, kilometraje, urgencias ni tarifas antiguas.
+  publicar el presupuesto de jardinería, kilometraje, urgencias ni las otras
+  tarifas antiguas (corporativo, One Shot, interiorismo) sin que yo lo pida.
 - Disponibilidad: bloque oculto en #tarifas que se muestra al poner en
   data-calendar el ID de un calendario público de Google (solo libre/ocupado).
 - (añade aquí carpetas como css/ cuando existan)
