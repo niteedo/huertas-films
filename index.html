@@ -1574,7 +1574,6 @@
       const frame = document.createElement('iframe');
       frame.src = `https://calendar.google.com/calendar/embed?${params}`;
       frame.title = 'Disponibilidad de Huertas Films';
-      frame.loading = 'lazy';
       availability.querySelector('.availability-frame').append(frame);
       availability.hidden = false;
     }
