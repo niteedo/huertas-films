@@ -1720,17 +1720,17 @@
       <h3 class="pricing-title verticals-title">Formato vertical</h3>
       <div class="verticals">
         <figure class="vertical-item">
-          <video src="video/verticales/sheismo.mp4" poster="video/verticales/sheismo.jpg" muted loop playsinline preload="none" aria-label="SHEISMO · Clases particulares"></video>
+          <video src="video/verticales/sheismo.mp4" poster="video/verticales/sheismo.jpg" muted loop playsinline preload="none" data-cursor="VER" aria-label="SHEISMO · Clases particulares"></video>
           <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de SHEISMO · Clases particulares"><span aria-hidden="true">SONIDO</span></button>
           <figcaption><strong>SHEISMO</strong><span>Clases particulares</span></figcaption>
         </figure>
         <figure class="vertical-item">
-          <video src="video/verticales/segrelles.mp4" poster="video/verticales/segrelles.jpg" muted loop playsinline preload="none" aria-label="SHEISMO ft SEGRELLES · Eurodollar"></video>
+          <video src="video/verticales/segrelles.mp4" poster="video/verticales/segrelles.jpg" muted loop playsinline preload="none" data-cursor="VER" aria-label="SHEISMO ft SEGRELLES · Eurodollar"></video>
           <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de SHEISMO ft SEGRELLES · Eurodollar"><span aria-hidden="true">SONIDO</span></button>
           <figcaption><strong>SHEISMO ft SEGRELLES</strong><span>Eurodollar</span></figcaption>
         </figure>
         <figure class="vertical-item">
-          <video src="video/verticales/toyoka.mp4" poster="video/verticales/toyoka.jpg" muted loop playsinline preload="none" aria-label="TOYOKA CREW · Espectáculo de danza"></video>
+          <video src="video/verticales/toyoka.mp4" poster="video/verticales/toyoka.jpg" muted loop playsinline preload="none" data-cursor="VER" aria-label="TOYOKA CREW · Espectáculo de danza"></video>
           <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de TOYOKA CREW · Espectáculo de danza"><span aria-hidden="true">SONIDO</span></button>
           <figcaption><strong>TOYOKA CREW</strong><span>Espectáculo de danza</span></figcaption>
         </figure>
@@ -1892,7 +1892,7 @@
     </div>
   </dialog>
 
-  <!-- Reproductor a pantalla completa para los vídeos verticales (en móvil) -->
+  <!-- Reproductor de los vídeos verticales: se abren en grande en el centro -->
   <dialog class="vplayer" id="vplayer" aria-label="Vídeo vertical">
     <button class="vplayer-close" type="button" aria-label="Cerrar">&times;</button>
     <video controls playsinline></video>
@@ -2142,7 +2142,6 @@
     const verticalItems = [...document.querySelectorAll('.vertical-item')];
     const vplayer = document.getElementById('vplayer');
     const vplayerVideo = vplayer && vplayer.querySelector('video');
-    const narrowScreen = matchMedia('(max-width: 720px)');
     let resumeAfterPlayer = [];
     if (vplayer) {
       vplayer.addEventListener('click', (e) => {
@@ -2181,8 +2180,8 @@
         sound.setAttribute('aria-pressed', String(turnOn));
       });
       video.addEventListener('click', () => {
-        // En móvil se abre a pantalla completa, con sonido y desde el principio
-        if (vplayer && narrowScreen.matches && typeof vplayer.showModal === 'function') {
+        // Se abre en grande en el centro, con sonido y desde el principio
+        if (vplayer && typeof vplayer.showModal === 'function') {
           resumeAfterPlayer = verticalVideos.filter((v) => !v.paused);
           resumeAfterPlayer.forEach((v) => v.pause());
           vplayerVideo.src = video.currentSrc || video.src;
@@ -2194,7 +2193,7 @@
           vplayerVideo.play().catch(() => {});
           return;
         }
-        // En ordenador, tocar el vídeo lo pausa o reanuda
+        // Navegadores sin <dialog>: tocar el vídeo lo pausa o reanuda
         video.paused ? video.play().catch(() => {}) : video.pause();
       });
     });
