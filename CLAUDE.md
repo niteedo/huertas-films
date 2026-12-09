@@ -25,6 +25,15 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   (10,29 s), sin audio. Mantener cada MP4 por debajo de ~3 MB.
 - Para probar en local con vídeo, usar un servidor (python -m http.server),
   no abrir el archivo directamente.
+- 404.html: página de error con estética de rodaje (rutas absolutas /img/...).
+- robots.txt y sitemap.xml: actualizar lastmod del sitemap al cambiar la web.
+- index.html lleva datos estructurados (JSON-LD en el <head>): el negocio y un
+  VideoObject por cada trabajo. Al añadir un trabajo, añadir también su VideoObject.
+- Cada trabajo (<article class="work" data-category="...">) tiene ficha con
+  estreno, visualizaciones (redondeadas, sacadas de YouTube) y rol solo si es
+  seguro (p. ej. "Shot by" en el título). El filtro por categorías aparece solo
+  cuando hay 2 o más categorías distintas.
+- La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
 - (añade aquí carpetas como css/ cuando existan)
 
 ## Estilo
