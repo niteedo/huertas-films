@@ -1006,27 +1006,158 @@
       .price-wide .price-list { margin-bottom: 1.5rem; }
     }
 
-    .pricing-note,
-    .availability-note {
+    .pricing-note {
       text-align: center;
       color: #8a8a8a;
       font-size: 0.9rem;
       margin-top: 1.75rem;
     }
 
-    .availability-note {
-      margin: 0 0 1.25rem;
+
+
+
+    /* Ventana de reserva con calendario de disponibilidad */
+    .booking {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      margin: 0;
+      padding: 1.5rem;
+      border: 0;
+      background: rgba(5, 5, 6, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .booking[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fade-in 0.25s ease;
+    }
+
+    .booking::backdrop {
+      background: transparent;
+    }
+
+    .booking-panel {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: 100%;
+      overflow-y: auto;
+      background: #141415;
+      border: 1px solid #2a2a2d;
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 2rem;
+      color: #ededed;
+      text-align: center;
+    }
+
+    .booking-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.9rem;
+      background: none;
+      border: 0;
+      color: #a8a8a8;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .booking-close:hover {
+      color: var(--gold);
+    }
+
+    .booking-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .booking h2 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .booking-service {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ededed;
+      margin-bottom: 0.5rem;
+    }
+
+    .booking-service:empty {
+      display: none;
+    }
+
+    .booking-note {
+      color: #8a8a8a;
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
     }
 
     /* Calendario de Google oscurecido para que encaje con la web */
-    .availability-frame iframe {
+    .booking-calendar iframe {
       display: block;
       width: 100%;
-      height: 600px;
+      height: min(460px, 52vh);
       border: 1px solid #2a2a2d;
       border-radius: 8px;
       filter: invert(0.9) hue-rotate(180deg);
       background: #fff;
+    }
+
+    .booking-calendar:empty {
+      display: none;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .booking-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0f0f10;
+      background: var(--gold);
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      transition: filter 0.2s;
+    }
+
+    .booking-wa:hover {
+      filter: brightness(1.1);
+    }
+
+    .booking-mail {
+      color: #a8a8a8;
+      font-size: 0.88rem;
+    }
+
+    .booking-mail:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 640px) {
+      .booking { padding: 0.75rem; }
+      .booking-panel { padding: 1.75rem 1.1rem 1.5rem; }
     }
 
     /* Menú fijo: aparece al dejar atrás la portada */
@@ -1300,17 +1431,17 @@
       <article class="card">
         <h3>Producción de vídeo</h3>
         <p>Grabación de comerciales, eventos y contenido para marcas.</p>
-        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20una%20producci%C3%B3n%20de%20v%C3%ADdeo%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20una%20producci%C3%B3n%20de%20v%C3%ADdeo%20con%20Huertas%20Films." data-service="Producción de vídeo" target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       <article class="card">
         <h3>Edición y postproducción</h3>
         <p>Montaje, corrección de color y diseño de sonido.</p>
-        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20edici%C3%B3n%20y%20postproducci%C3%B3n%20de%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20edici%C3%B3n%20y%20postproducci%C3%B3n%20de%20Huertas%20Films." data-service="Edición y postproducción" target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       <article class="card">
         <h3>Videoclips</h3>
         <p>Desde la idea hasta la entrega final.</p>
-        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20grabar%20un%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
+        <a class="card-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20grabar%20un%20videoclip%20con%20Huertas%20Films." data-service="Videoclips" target="_blank" rel="noopener">Reservar <span aria-hidden="true">→</span></a>
       </article>
       </div>
     </section>
@@ -1331,7 +1462,7 @@
             <li class="no"><span>Vídeo vertical</span><strong>No incluido</strong></li>
             <li class="no"><span>Teaser</span><strong>No incluido</strong></li>
           </ul>
-          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20B%C3%A1sico%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Básico</a>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20B%C3%A1sico%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener" data-service="Videoclip · Pack Básico">Reservar pack Básico</a>
         </article>
         <article class="price-card featured">
           <p class="price-badge">El más pedido</p>
@@ -1346,7 +1477,7 @@
             <li><span>Revisiones</span><strong>1</strong></li>
             <li class="no"><span>Teaser</span><strong>No incluido</strong></li>
           </ul>
-          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Pro%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Pro</a>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Pro%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener" data-service="Videoclip · Pack Pro">Reservar pack Pro</a>
         </article>
         <article class="price-card">
           <h3>Premium</h3>
@@ -1360,7 +1491,7 @@
             <li><span>Teaser</span><strong>Incluido</strong></li>
             <li><span>Revisiones</span><strong>2</strong></li>
           </ul>
-          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Premium%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Premium</a>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Premium%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener" data-service="Videoclip · Pack Premium">Reservar pack Premium</a>
         </article>
       </div>
 
@@ -1376,17 +1507,11 @@
           <li><span>Entrega</span><strong>Digital, en unos 7 días hábiles</strong></li>
           <li><span>Vídeo resumen</span><strong>Opcional, +50 € + IVA</strong></li>
         </ul>
-        <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20la%20fotograf%C3%ADa%20de%20un%20evento%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar evento</a>
+        <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20la%20fotograf%C3%ADa%20de%20un%20evento%20con%20Huertas%20Films." target="_blank" rel="noopener" data-service="Fotografía de evento">Reservar evento</a>
       </article>
 
       <p class="pricing-note">Precios orientativos. Cada proyecto se confirma con un presupuesto que recoge alcance, fecha y condiciones.</p>
 
-      <!-- Disponibilidad: pon en data-calendar el ID del calendario público de Google (solo libre/ocupado). Vacío = no se muestra. -->
-      <div class="availability" data-calendar="005ac35c1295ee781e7603582f9d76274eb62a4c748abfc65b8f55f706c0b38d@group.calendar.google.com" hidden>
-        <h3 class="pricing-title">Disponibilidad</h3>
-        <p class="availability-note">Los días marcados ya están ocupados. Para reservar un día libre, escríbeme por WhatsApp.</p>
-        <div class="availability-frame"></div>
-      </div>
     </section>
 
     <section class="about" id="sobre-mi">
@@ -1424,6 +1549,25 @@
   </a>
 
   <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- Ventana de reserva: se abre desde los botones "Reservar". data-calendar = ID del calendario público de Google (solo libre/ocupado). -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title" data-calendar="005ac35c1295ee781e7603582f9d76274eb62a4c748abfc65b8f55f706c0b38d@group.calendar.google.com">
+    <div class="booking-panel">
+      <button class="booking-close" type="button" aria-label="Cerrar">&times;</button>
+      <p class="booking-kicker">Reserva</p>
+      <h2 id="booking-title">Elige tu fecha</h2>
+      <p class="booking-service"></p>
+      <p class="booking-note">Los días marcados ya están ocupados. Mira qué día te viene bien y escríbeme para cerrarlo.</p>
+      <div class="booking-calendar"></div>
+      <div class="booking-actions">
+        <a class="booking-wa" href="https://wa.me/34611146916" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.23 9.42-9.44 9.42zm8.02-17.45A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.65L.62 23.25l5.66-1.48a11.3 11.3 0 0 0 5.76 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
+          Enviar WhatsApp
+        </a>
+        <a class="booking-mail" href="mailto:huertasfilms@gmail.com">o escríbeme un email</a>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Visor de trabajos">
     <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
@@ -1563,19 +1707,37 @@
     }
 
 
-    // Disponibilidad: calendario público de Google (solo libre/ocupado)
-    const availability = document.querySelector('.availability');
-    const calendarId = availability && availability.dataset.calendar.trim();
-    if (calendarId) {
-      const params = new URLSearchParams({
-        src: calendarId, ctz: 'Europe/Madrid', mode: 'MONTH', wkst: '2', hl: 'es',
-        showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
+    // Ventana de reserva: los botones "Reservar" abren el calendario de
+    // disponibilidad y el botón de WhatsApp con el mensaje de ese servicio.
+    const booking = document.getElementById('booking');
+    if (booking && typeof booking.showModal === 'function') {
+      const calendarBox = booking.querySelector('.booking-calendar');
+      const waButton = booking.querySelector('.booking-wa');
+      const serviceLabel = booking.querySelector('.booking-service');
+      const calendarId = booking.dataset.calendar.trim();
+      const loadCalendar = () => {
+        if (!calendarId || calendarBox.firstChild) return;
+        const params = new URLSearchParams({
+          src: calendarId, ctz: 'Europe/Madrid', mode: 'MONTH', wkst: '2', hl: 'es',
+          showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
+        });
+        const frame = document.createElement('iframe');
+        frame.src = `https://calendar.google.com/calendar/embed?${params}`;
+        frame.title = 'Disponibilidad de Huertas Films';
+        calendarBox.append(frame);
+      };
+      document.querySelectorAll('.hero-cta, .topbar-cta, .card-cta, .price-cta').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          loadCalendar();
+          waButton.href = btn.href;
+          serviceLabel.textContent = btn.dataset.service || '';
+          booking.showModal();
+        });
       });
-      const frame = document.createElement('iframe');
-      frame.src = `https://calendar.google.com/calendar/embed?${params}`;
-      frame.title = 'Disponibilidad de Huertas Films';
-      availability.querySelector('.availability-frame').append(frame);
-      availability.hidden = false;
+      booking.addEventListener('click', (e) => {
+        if (e.target === booking || e.target.closest('.booking-close')) booking.close();
+      });
     }
 
     // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
