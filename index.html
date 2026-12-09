@@ -852,6 +852,183 @@
     }
 
 
+
+    /* Tarifas */
+    .pricing-title {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin: 3rem 0 1.5rem;
+    }
+
+    .pricing h2 + .pricing-title {
+      margin-top: 0;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #1a1a1c;
+      border: 1px solid #2a2a2d;
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 20px 50px rgba(212, 162, 76, 0.12);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -0.7rem;
+      left: 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #0f0f10;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .price-card h3 {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+    }
+
+    .price {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 800;
+      font-size: 3.4rem;
+      line-height: 1;
+      margin: 0.6rem 0 1.4rem;
+      color: #ededed;
+    }
+
+    .price span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #a8a8a8;
+    }
+
+    .price-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-top: 1px solid #2a2a2d;
+      font-size: 0.92rem;
+    }
+
+    .price-list span {
+      color: #8a8a8a;
+    }
+
+    .price-list strong {
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .price-list li.no strong {
+      color: #5a5a5d;
+      font-weight: 400;
+    }
+
+    .price-cta {
+      display: block;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .price-cta:hover,
+    .featured .price-cta {
+      background: var(--gold);
+      color: #0f0f10;
+    }
+
+    .price-wide {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 0 2.5rem;
+      align-items: start;
+    }
+
+    .price-wide .price-list {
+      margin-bottom: 0;
+    }
+
+    .price-wide .price-cta {
+      grid-column: 1;
+      align-self: end;
+    }
+
+    .price-wide .price-list {
+      grid-row: span 2;
+    }
+
+    @media (max-width: 720px) {
+      .price-wide { display: flex; }
+      .price-wide .price-cta { align-self: stretch; }
+      .price-wide .price-list { margin-bottom: 1.5rem; }
+    }
+
+    .pricing-note,
+    .availability-note {
+      text-align: center;
+      color: #8a8a8a;
+      font-size: 0.9rem;
+      margin-top: 1.75rem;
+    }
+
+    .availability-note {
+      margin: 0 0 1.25rem;
+    }
+
+    /* Calendario de Google oscurecido para que encaje con la web */
+    .availability-frame iframe {
+      display: block;
+      width: 100%;
+      height: 600px;
+      border: 1px solid #2a2a2d;
+      border-radius: 8px;
+      filter: invert(0.9) hue-rotate(180deg);
+      background: #fff;
+    }
+
     /* Menú fijo: aparece al dejar atrás la portada */
     .topbar {
       position: fixed;
@@ -1036,6 +1213,7 @@
     <ul class="topbar-links">
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#tarifas">Tarifas</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -1137,10 +1315,84 @@
       </div>
     </section>
 
+    <section class="pricing" id="tarifas">
+      <h2 data-scene="ESC. 03">Tarifas</h2>
+
+      <h3 class="pricing-title">Videoclips musicales</h3>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Básico</h3>
+          <p class="price">200 <span>€</span></p>
+          <ul class="price-list">
+            <li><span>Grabación</span><strong>1–2 h</strong></li>
+            <li><span>Localizaciones</span><strong>1</strong></li>
+            <li><span>Edición</span><strong>Básica</strong></li>
+            <li><span>Color</span><strong>Corrección base</strong></li>
+            <li class="no"><span>Vídeo vertical</span><strong>No incluido</strong></li>
+            <li class="no"><span>Teaser</span><strong>No incluido</strong></li>
+          </ul>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20B%C3%A1sico%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Básico</a>
+        </article>
+        <article class="price-card featured">
+          <p class="price-badge">El más pedido</p>
+          <h3>Pro</h3>
+          <p class="price">280 <span>€</span></p>
+          <ul class="price-list">
+            <li><span>Grabación</span><strong>Hasta 3 h</strong></li>
+            <li><span>Localizaciones</span><strong>1–2</strong></li>
+            <li><span>Edición</span><strong>Rítmica</strong></li>
+            <li><span>Color</span><strong>Creativo</strong></li>
+            <li><span>Vídeo vertical</span><strong>Incluido</strong></li>
+            <li><span>Revisiones</span><strong>1</strong></li>
+            <li class="no"><span>Teaser</span><strong>No incluido</strong></li>
+          </ul>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Pro%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Pro</a>
+        </article>
+        <article class="price-card">
+          <h3>Premium</h3>
+          <p class="price">350 <span>€</span></p>
+          <ul class="price-list">
+            <li><span>Grabación</span><strong>Media jornada</strong></li>
+            <li><span>Localizaciones</span><strong>2–3</strong></li>
+            <li><span>Edición</span><strong>Avanzada</strong></li>
+            <li><span>Color</span><strong>Avanzado</strong></li>
+            <li><span>Vídeo vertical</span><strong>Incluido</strong></li>
+            <li><span>Teaser</span><strong>Incluido</strong></li>
+            <li><span>Revisiones</span><strong>2</strong></li>
+          </ul>
+          <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20el%20pack%20Premium%20de%20videoclip%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar pack Premium</a>
+        </article>
+      </div>
+
+      <h3 class="pricing-title">Fotografía de eventos</h3>
+      <article class="price-card price-wide">
+        <div>
+          <h3>Cobertura de evento</h3>
+          <p class="price">120 <span>€ / hora + IVA</span></p>
+        </div>
+        <ul class="price-list">
+          <li><span>Cobertura</span><strong>Hasta 1 hora</strong></li>
+          <li><span>Fotografías</span><strong>20–25 editadas en alta calidad</strong></li>
+          <li><span>Entrega</span><strong>Digital, en unos 7 días hábiles</strong></li>
+          <li><span>Vídeo resumen</span><strong>Opcional, +50 € + IVA</strong></li>
+        </ul>
+        <a class="price-cta" href="https://wa.me/34611146916?text=Hola%2C%20me%20interesa%20la%20fotograf%C3%ADa%20de%20un%20evento%20con%20Huertas%20Films." target="_blank" rel="noopener">Reservar evento</a>
+      </article>
+
+      <p class="pricing-note">Precios orientativos. Cada proyecto se confirma con un presupuesto que recoge alcance, fecha y condiciones.</p>
+
+      <!-- Disponibilidad: pon en data-calendar el ID del calendario público de Google (solo libre/ocupado). Vacío = no se muestra. -->
+      <div class="availability" data-calendar="" hidden>
+        <h3 class="pricing-title">Disponibilidad</h3>
+        <p class="availability-note">Los días marcados ya están ocupados. Para reservar un día libre, escríbeme por WhatsApp.</p>
+        <div class="availability-frame"></div>
+      </div>
+    </section>
+
     <section class="about" id="sobre-mi">
       <img class="about-photo" src="img/sobre-mi.jpg" alt="Huertas Films grabando con cámara y estabilizador en un evento" width="560" height="700">
       <div class="about-text">
-      <h2 data-scene="ESC. 03">Sobre mí</h2>
+      <h2 data-scene="ESC. 04">Sobre mí</h2>
       <p>Soy filmmaker en Alicante. Llevo unos 8 años grabando y editando, sobre todo por esta zona, aunque también he trabajado en Londres, Madrid y allí donde un proyecto me ha necesitado.</p>
       <p>Lo que más me gusta de este trabajo es implicarme del todo: escuchar al cliente, entender qué quiere contar y conseguir que cada plano transmita exactamente eso.</p>
       <ul class="about-facts">
@@ -1152,7 +1404,7 @@
     </section>
 
     <section class="contact" id="contacto">
-      <h2 data-scene="ESC. 04">Contacto</h2>
+      <h2 data-scene="ESC. 05">Contacto</h2>
       <p class="contact-intro">¿Tienes un proyecto en mente? Escríbeme y lo hablamos.</p>
       <ul class="contact-list">
         <li><span>Email</span><a href="mailto:huertasfilms@gmail.com">huertasfilms@gmail.com</a></li>
@@ -1247,9 +1499,9 @@
           revealObserver.unobserve(entry.target);
         });
       }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('main h2, .work, .card, .about-photo, .about-text, .contact-list li').forEach((el) => {
+      document.querySelectorAll('main h2, .work, .card, .price-card, .about-photo, .about-text, .contact-list li').forEach((el) => {
         el.classList.add('reveal');
-        const siblings = [...el.parentElement.children].filter((c) => c.matches('.card, .contact-list li'));
+        const siblings = [...el.parentElement.children].filter((c) => c.matches('.card, .price-card, .contact-list li'));
         if (siblings.length > 1) el.style.transitionDelay = `${siblings.indexOf(el) * 0.12}s`;
         revealObserver.observe(el);
       });
@@ -1308,6 +1560,23 @@
         if (target) label.textContent = target.dataset.cursor;
       }, { passive: true });
       document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+    }
+
+
+    // Disponibilidad: calendario público de Google (solo libre/ocupado)
+    const availability = document.querySelector('.availability');
+    const calendarId = availability && availability.dataset.calendar.trim();
+    if (calendarId) {
+      const params = new URLSearchParams({
+        src: calendarId, ctz: 'Europe/Madrid', mode: 'MONTH', wkst: '2', hl: 'es',
+        showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
+      });
+      const frame = document.createElement('iframe');
+      frame.src = `https://calendar.google.com/calendar/embed?${params}`;
+      frame.title = 'Disponibilidad de Huertas Films';
+      frame.loading = 'lazy';
+      availability.querySelector('.availability-frame').append(frame);
+      availability.hidden = false;
     }
 
     // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
