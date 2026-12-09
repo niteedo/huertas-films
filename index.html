@@ -1075,21 +1075,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Calendario de Google oscurecido para que encaje con la web */
-    .booking-calendar iframe {
-      display: block;
-      width: 100%;
-      height: min(460px, 52vh);
-      border: 1px solid #2a2a2d;
-      border-radius: 8px;
-      filter: invert(0.9) hue-rotate(180deg);
-      background: #fff;
-    }
-
-    .booking-calendar:empty {
-      display: none;
-    }
-
     .booking-actions {
       display: flex;
       flex-direction: column;
@@ -1130,6 +1115,260 @@
     @media (max-width: 640px) {
       .booking { padding: 0.75rem; }
       .booking-panel { padding: 1.75rem 1.1rem 1.5rem; }
+    }
+
+
+    /* Vídeos verticales: tres columnas, mismo ancho que las tarifas */
+    .verticals-title {
+      margin-top: 4rem;
+    }
+
+    .verticals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .vertical-item {
+      position: relative;
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1a1a1c;
+      border: 1px solid #2a2a2d;
+    }
+
+    .vertical-item video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .vertical-item figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2.5rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(10, 10, 11, 0.9), rgba(10, 10, 11, 0));
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .vertical-item figcaption strong {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .vertical-item figcaption span {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .vertical-sound {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: #ededed;
+      background: rgba(15, 15, 16, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.4rem 0.7rem 0.4rem 1.5rem;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Icono: punto tachado (silencio) o dorado (con sonido) */
+    .vertical-sound::before {
+      content: "";
+      position: absolute;
+      left: 0.65rem;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      margin-top: -3.5px;
+      border-radius: 50%;
+      border: 1px solid #ededed;
+    }
+
+    .vertical-sound[aria-pressed="true"] {
+      color: #0f0f10;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .vertical-sound[aria-pressed="true"]::before {
+      background: #0f0f10;
+      border-color: #0f0f10;
+    }
+
+    /* En móvil: carrusel deslizable para no hacer la página eterna */
+    @media (max-width: 720px) {
+      .verticals {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 72%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 0.9rem;
+        margin: 0 -1.5rem;
+        padding: 0 1.5rem 0.5rem;
+        scrollbar-width: none;
+      }
+
+      .verticals::-webkit-scrollbar { display: none; }
+
+      .vertical-item { scroll-snap-align: center; }
+    }
+
+    /* Calendario propio de la ventana de reserva */
+    .cal {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .cal-month {
+      font-family: var(--display);
+      font-stretch: condensed;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+    }
+
+    .cal-nav {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      border: 1px solid #2a2a2d;
+      background: none;
+      color: #ededed;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cal-nav:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .cal-nav:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-dow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: #6f6f73;
+      padding: 0.3rem 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border: 1px solid #2a2a2d;
+      border-radius: 6px;
+      background: #1a1a1c;
+      color: #ededed;
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .cal-day:hover:not(:disabled) {
+      border-color: var(--gold);
+    }
+
+    .cal-day:disabled {
+      cursor: default;
+      background: none;
+      border-color: transparent;
+      color: #444447;
+    }
+
+    .cal-day.busy {
+      color: #6f6f73;
+      background: repeating-linear-gradient(135deg, #18181a 0 5px, #202023 5px 10px);
+      border-color: #26262a;
+      text-decoration: line-through;
+    }
+
+    .cal-day.today {
+      box-shadow: inset 0 -2px 0 var(--gold);
+    }
+
+    .cal-day[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0f0f10;
+      font-weight: 700;
+    }
+
+    .cal-legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+    }
+
+    .cal-legend span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-left: 0.6rem;
+    }
+
+    .cal-legend .dot-free { background: #1a1a1c; border: 1px solid #3a3a3e; }
+    .cal-legend .dot-busy { background: repeating-linear-gradient(135deg, #18181a 0 2px, #2a2a2e 2px 4px); border: 1px solid #2a2a2d; }
+    .cal-legend .dot-pick { background: var(--gold); }
+
+    .booking-picked {
+      min-height: 1.5em;
+      margin-top: 1.1rem;
+      font-size: 0.95rem;
+      color: #ededed;
+    }
+
+    .booking-picked strong {
+      color: var(--gold);
+      font-weight: 600;
     }
 
     /* Menú fijo: aparece al dejar atrás la portada */
@@ -1417,6 +1656,25 @@
           <a href="img/trabajos/sheismo/frame-03.jpg"><img src="img/trabajos/sheismo/frame-03-thumb.jpg" alt="Fotograma de SHEISMO - Trap House 3" loading="lazy"></a>
         </div>
       </article>
+
+      <h3 class="pricing-title verticals-title">Formato vertical</h3>
+      <div class="verticals">
+        <figure class="vertical-item">
+          <video src="video/verticales/sheismo.mp4" poster="video/verticales/sheismo.jpg" muted loop playsinline preload="none" aria-label="SHEISMO · Clases particulares"></video>
+          <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de SHEISMO · Clases particulares"><span aria-hidden="true">SONIDO</span></button>
+          <figcaption><strong>SHEISMO</strong><span>Clases particulares</span></figcaption>
+        </figure>
+        <figure class="vertical-item">
+          <video src="video/verticales/segrelles.mp4" poster="video/verticales/segrelles.jpg" muted loop playsinline preload="none" aria-label="SHEISMO ft SEGRELLES · Eurodollar"></video>
+          <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de SHEISMO ft SEGRELLES · Eurodollar"><span aria-hidden="true">SONIDO</span></button>
+          <figcaption><strong>SHEISMO ft SEGRELLES</strong><span>Eurodollar</span></figcaption>
+        </figure>
+        <figure class="vertical-item">
+          <video src="video/verticales/toyoka.mp4" poster="video/verticales/toyoka.jpg" muted loop playsinline preload="none" aria-label="TOYOKA CREW · Espectáculo de danza"></video>
+          <button class="vertical-sound" type="button" aria-pressed="false" aria-label="Activar sonido de TOYOKA CREW · Espectáculo de danza"><span aria-hidden="true">SONIDO</span></button>
+          <figcaption><strong>TOYOKA CREW</strong><span>Espectáculo de danza</span></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="servicios">
@@ -1544,15 +1802,26 @@
 
   <div class="cursor" aria-hidden="true"><span></span></div>
 
-  <!-- Ventana de reserva: se abre desde los botones "Reservar". data-calendar = ID del calendario público de Google (solo libre/ocupado). -->
-  <dialog class="booking" id="booking" aria-labelledby="booking-title" data-calendar="005ac35c1295ee781e7603582f9d76274eb62a4c748abfc65b8f55f706c0b38d@group.calendar.google.com">
+  <!-- Ventana de reserva: se abre desde los botones "Reservar". Los días ocupados salen de
+       data/disponibilidad.json, que una tarea de GitHub copia cada hora del calendario
+       de Google "Disponibilidad Huertas Films" (.github/workflows/disponibilidad.yml). -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title">
     <div class="booking-panel">
       <button class="booking-close" type="button" aria-label="Cerrar">&times;</button>
       <p class="booking-kicker">Reserva</p>
       <h2 id="booking-title">Elige tu fecha</h2>
       <p class="booking-service"></p>
-      <p class="booking-note">Los días marcados ya están ocupados. Mira qué día te viene bien y escríbeme para cerrarlo.</p>
-      <div class="booking-calendar"></div>
+      <p class="booking-note">Elige un día libre y te lo confirmo por WhatsApp.</p>
+      <div class="cal">
+        <div class="cal-head">
+          <button class="cal-nav" type="button" data-step="-1" aria-label="Mes anterior">&#8249;</button>
+          <p class="cal-month" aria-live="polite"></p>
+          <button class="cal-nav" type="button" data-step="1" aria-label="Mes siguiente">&#8250;</button>
+        </div>
+        <div class="cal-grid" role="grid"></div>
+        <p class="cal-legend"><span class="dot-free"></span>Libre <span class="dot-busy"></span>Ocupado <span class="dot-pick"></span>Tu día</p>
+      </div>
+      <p class="booking-picked" aria-live="polite"></p>
       <div class="booking-actions">
         <a class="booking-wa" href="https://wa.me/34611146916" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.23 9.42-9.44 9.42zm8.02-17.45A11.27 11.27 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.65L.62 23.25l5.66-1.48a11.3 11.3 0 0 0 5.76 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
@@ -1701,31 +1970,100 @@
     }
 
 
-    // Ventana de reserva: los botones "Reservar" abren el calendario de
-    // disponibilidad y el botón de WhatsApp con el mensaje de ese servicio.
+    // Ventana de reserva con calendario propio. Los días ocupados vienen de
+    // data/disponibilidad.json (copiado cada hora de Google Calendar por GitHub).
     const booking = document.getElementById('booking');
     if (booking && typeof booking.showModal === 'function') {
-      const calendarBox = booking.querySelector('.booking-calendar');
       const waButton = booking.querySelector('.booking-wa');
       const serviceLabel = booking.querySelector('.booking-service');
-      const calendarId = booking.dataset.calendar.trim();
-      const loadCalendar = () => {
-        if (!calendarId || calendarBox.firstChild) return;
-        const params = new URLSearchParams({
-          src: calendarId, ctz: 'Europe/Madrid', mode: 'MONTH', wkst: '2', hl: 'es',
-          showTitle: '0', showPrint: '0', showTabs: '0', showCalendars: '0', showTz: '0',
-        });
-        const frame = document.createElement('iframe');
-        frame.src = `https://calendar.google.com/calendar/embed?${params}`;
-        frame.title = 'Disponibilidad de Huertas Films';
-        calendarBox.append(frame);
+      const pickedLabel = booking.querySelector('.booking-picked');
+      const grid = booking.querySelector('.cal-grid');
+      const monthLabel = booking.querySelector('.cal-month');
+      const [prevBtn, nextBtn] = booking.querySelectorAll('.cal-nav');
+      const pad = (n) => String(n).padStart(2, '0');
+      const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      const lastMonth = new Date(today.getFullYear(), today.getMonth() + 12, 1);
+      const fmtMonth = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' });
+      const fmtDay = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      let busy = new Set();
+      let busyLoaded = null;
+      let shown = firstMonth;
+      let picked = null;
+      let baseText = '';
+
+      const loadBusy = () => {
+        busyLoaded ||= fetch('data/disponibilidad.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : { ocupados: [] }))
+          .then((data) => { busy = new Set(data.ocupados || []); })
+          .catch(() => {})
+          .finally(render);
+        return busyLoaded;
       };
-      document.querySelectorAll('.hero-cta, .topbar-cta, .card-cta, .price-cta').forEach((btn) => {
+
+      const updateWhatsApp = () => {
+        let text = baseText;
+        if (picked) text += ` Me gustaría reservar el ${fmtDay.format(picked)}.`;
+        waButton.href = `https://wa.me/34611146916?text=${encodeURIComponent(text)}`;
+        pickedLabel.innerHTML = picked
+          ? `Día elegido: <strong>${fmtDay.format(picked)}</strong>`
+          : '';
+      };
+
+      function render() {
+        grid.replaceChildren();
+        monthLabel.textContent = fmtMonth.format(shown);
+        prevBtn.disabled = shown <= firstMonth;
+        nextBtn.disabled = shown >= lastMonth;
+        ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((d) => {
+          const el = document.createElement('span');
+          el.className = 'cal-dow';
+          el.textContent = d;
+          grid.append(el);
+        });
+        const offset = (shown.getDay() + 6) % 7; // lunes primero
+        for (let i = 0; i < offset; i++) grid.append(document.createElement('span'));
+        const days = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
+        for (let n = 1; n <= days; n++) {
+          const date = new Date(shown.getFullYear(), shown.getMonth(), n);
+          const key = keyOf(date);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day';
+          btn.textContent = n;
+          const isBusy = busy.has(key);
+          const isPast = date < today;
+          if (key === keyOf(today)) btn.classList.add('today');
+          if (isBusy) btn.classList.add('busy');
+          btn.disabled = isBusy || isPast;
+          btn.setAttribute('aria-label', `${fmtDay.format(date)}${isBusy ? ', ocupado' : ''}`);
+          btn.setAttribute('aria-pressed', picked && keyOf(picked) === key ? 'true' : 'false');
+          btn.addEventListener('click', () => {
+            picked = picked && keyOf(picked) === key ? null : date;
+            updateWhatsApp();
+            render();
+            grid.querySelector(`[aria-label^="${fmtDay.format(date)}"]`)?.focus();
+          });
+          grid.append(btn);
+        }
+      }
+
+      [prevBtn, nextBtn].forEach((b) => b.addEventListener('click', () => {
+        shown = new Date(shown.getFullYear(), shown.getMonth() + Number(b.dataset.step), 1);
+        render();
+      }));
+
+      document.querySelectorAll('.topbar-cta, .card-cta, .price-cta').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
-          loadCalendar();
-          waButton.href = btn.href;
+          baseText = new URL(btn.href).searchParams.get('text') || 'Hola, quiero reservar un rodaje con Huertas Films.';
           serviceLabel.textContent = btn.dataset.service || '';
+          picked = null;
+          updateWhatsApp();
+          render();
+          loadBusy();
           booking.showModal();
         });
       });
@@ -1733,6 +2071,37 @@
         if (e.target === booking || e.target.closest('.booking-close')) booking.close();
       });
     }
+
+    // Vídeos verticales: se reproducen en silencio al verse; el botón activa el sonido
+    const verticalItems = [...document.querySelectorAll('.vertical-item')];
+    const verticalVideos = verticalItems.map((item) => item.querySelector('video'));
+    if (!reducedMotion.matches) {
+      const vObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { threshold: 0.5 });
+      verticalVideos.forEach((v) => vObserver.observe(v));
+    }
+    verticalItems.forEach((item) => {
+      const video = item.querySelector('video');
+      const sound = item.querySelector('.vertical-sound');
+      sound.addEventListener('click', () => {
+        const turnOn = video.muted;
+        verticalItems.forEach((other) => {
+          other.querySelector('video').muted = true;
+          other.querySelector('.vertical-sound').setAttribute('aria-pressed', 'false');
+        });
+        if (turnOn) {
+          video.muted = false;
+          video.play().catch(() => {});
+        }
+        sound.setAttribute('aria-pressed', String(turnOn));
+      });
+      // Tocar el vídeo lo pausa o reanuda (útil con "reducir movimiento")
+      video.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
+    });
 
     // Filtro de trabajos por categoría: se crea solo si hay 2 o más categorías
     const works = [...document.querySelectorAll('.work[data-category]')];
