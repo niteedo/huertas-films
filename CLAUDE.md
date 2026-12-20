@@ -39,7 +39,7 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
   trabajo, poner su data-views y añadir el artista a esa franja. El filtro por categorías aparece solo
   cuando hay 2 o más categorías distintas.
 - La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
-- Tarifas (#tarifas): packs de videoclip Básico 250 / Pro 350 / Premium 450 €
+- Tarifas (#tarifas): packs de videoclip Básico 300 / Pro 450 / Premium 650 €
   (precios decididos por mí; lo que incluye cada pack sale de la tabla antigua) y
   fotografía de eventos 120 €/h + IVA. Referencia:
   E:\PROYECTO HUERTAS FILMS\Tarifario_Maestro_Huertas_Films_2026.pdf.
