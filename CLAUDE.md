@@ -41,7 +41,7 @@ registros A a GitHub Pages y www como CNAME a niteedo.github.io).
 - La vista previa al pasar el ratón usa los fotogramas -thumb de cada trabajo.
 - Tarifas (#tarifas): packs de videoclip Básico 300 / Pro 450 / Premium 650 €
   (precios decididos por mí; lo que incluye cada pack sale de la tabla antigua) y
-  fotografía de eventos 120 €/h + IVA. Referencia:
+  fotografía de eventos 150 € + IVA (hasta 2 h). Referencia:
   E:\PROYECTO HUERTAS FILMS\Tarifario_Maestro_Huertas_Films_2026.pdf.
   Ese PDF es interno: no subirlo ni
   publicar el presupuesto de jardinería, kilometraje, urgencias ni las otras
